@@ -44,8 +44,15 @@
   <link rel="apple-touch-icon" href="/images/icon_180.png">
   <link rel="stylesheet" type="text/css" href="stylesheet.css">
   <style>
-    body { background: #ffffff; color: #000000; margin: 0; }
-    .profile-photo { width: 100%; max-width: 200px; height: auto; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.1); display: block; margin: 69px auto 0; }
+    body { background: #ffffff; color: #000000; margin: 0; font-size: 1rem; line-height: 1.45; }
+    td, th, tr, p, a, strong { font-size: inherit; }
+    name { font-size: 2.25rem; line-height: 1.15; }
+    heading, .updates h2 { font-size: 1.5625rem; line-height: 1.25; }
+    papertitle { font-size: 1.0625rem; line-height: 1.3; }
+    .paper-details { overflow-wrap: anywhere; }
+    .paper-details p { margin-top: .625rem; }
+    .paper-details sup { line-height: 0; }
+    .profile-photo { width: 100%; max-width: 230px; height: auto; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.1); display: block; margin: 80px auto 0; }
     .badge { color: #c0392b; font-weight: 700; }
     .footer { padding: 24px 20px 32px; text-align: right; color: #999; font-size: 12px; }
     .footer a { font-size: 12px; }
@@ -53,22 +60,32 @@
     .social { text-align: center; margin: 8px 0 0; }
     .social a { display: inline-block; margin: 0 6px; color: #3c4048; line-height: 0; }
     .social a:hover { color: #1772d0; }
-    .social svg { width: 24px; height: 24px; fill: currentColor; }
-    .email { text-align: center; margin: 10px 0 0; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .social svg { width: 26px; height: 26px; fill: currentColor; }
+    .email { text-align: center; margin: 10px 0 0; font-size: .9375rem; display: flex; align-items: center; justify-content: center; gap: 5px; }
     .email svg { width: 15px; height: 15px; fill: #3c4048; flex: none; }
     .interests { margin: 0 0 0 0; padding-left: 22px; }
     .interests li { margin: 0 0 6px; }
-    @media (max-width: 600px) {
-      .intro td { display: block; width: 100% !important; box-sizing: border-box; }
-      .intro .photo-cell { max-width: 240px !important; margin: 0 auto; }
-      .profile-photo { margin-top: 0; }
+    .interests .science-interest::marker { content: "★\00a0"; color: #b87809; }
+    @media (max-width: 680px) {
+      .intro, .intro tbody, .intro tr, .intro td,
+      .publications, .publications tbody, .publications tr, .publications td {
+        display: block; width: 100% !important; box-sizing: border-box;
+      }
+      .intro td { padding: 0 20px !important; }
+      .intro .photo-cell { max-width: 260px !important; margin: 0 auto; padding-top: 24px !important; }
+      .profile-photo { max-width: 170px; margin-top: 0; }
+      .updates { padding-inline: 20px; }
+      .publications td:first-child, .publications td:last-child { width: 100% !important; }
+      .publications td:first-child { padding: 12px 20px !important; }
+      .publications td:last-child { padding: 0 20px 24px !important; }
+      .publications img, .publications video { max-width: 420px; margin-inline: auto; }
     }
     .publications video { aspect-ratio: 16 / 10; object-fit: cover !important; background: #f3f3f3; }
   </style>
 </head>
 
 <body>
-  <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
+  <table style="width:100%;max-width:60rem;table-layout:fixed;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
     <tr style="padding:0px">
       <td style="padding:0px">
         <table class="intro" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
@@ -110,6 +127,10 @@
                 <li><b>Human-to-robot transfer</b> &mdash; transferring not just how humans move, but also how they perceive
                   and think. From human consciousness to robot cognition, robots learn what people attend to, intend, and
                   reason about while acting.</li>
+                <li class="science-interest"><b>Robotics for Science</b> &mdash; As AI agents improve, they can propose hypotheses
+                  faster than labs can test them. I want to close this <strong>verification gap</strong> by building agents and robots
+                  that learn together from each experiment, so physical testing can scale with hypothesis generation.
+                  One question I care about is why some cancers stop responding to treatment.</li>
               </ul>
               <p>I am always happy to chat about research and potential collaborations &mdash; feel free to reach out!</p>
             </td>
@@ -175,7 +196,7 @@
               <b>Zhi Cao</b>*, Yining Hong*, Jiaolong Yang, Yejin Choi, Li Fei-Fei, Jiajun Wu<sup>†</sup>, Huang Huang<sup>†</sup><br>
               <em>CoRL</em> 2026 &middot; BiDexTool &middot; <span class="badge">Best Paper Award</span><br>
               <a href="https://fact-1-0.github.io/">Website</a> &middot; <a href="https://arxiv.org/abs/2610.19155">Paper</a> &middot; <a href="https://huggingface.co/datasets/zhicao/EgoForce">Dataset (EgoForce)</a>
-              <p>FACT uses a <strong>cerebrum–cerebellum architecture</strong> for dexterous manipulation. Its visual planner predicts future video, point tracks, and coarse actions. Its tactile controller predicts contact forces and adjusts those actions as the robot moves.</p>
+              <p>FACT uses a <strong>cerebrum–cerebellum structure</strong> for dexterous manipulation. The <strong>low-frequency visual cerebrum</strong> predicts future video, point tracks, and coarse actions. The <strong>high-frequency tactile-based cerebellum</strong> uses fingertip feedback to predict contact forces and refine those actions.</p>
             </td>
           </tr>
 
