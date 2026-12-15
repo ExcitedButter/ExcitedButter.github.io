@@ -81,6 +81,9 @@
       .publications img, .publications video { max-width: 420px; margin-inline: auto; }
     }
     .publications video { aspect-ratio: 16 / 10; object-fit: cover !important; background: #f3f3f3; }
+    .fact-wetlab { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .publications .fact-wetlab video { grid-area: 1 / 1; aspect-ratio: 30 / 17; min-width: 0; }
+    .fact-wetlab video[aria-hidden="true"] { opacity: 0; pointer-events: none; }
   </style>
 </head>
 
@@ -189,7 +192,14 @@
           </tr>
 
           <tr>
-            <td class="paper-media"><video autoplay muted loop playsinline preload="metadata" poster="images/fact_harp.jpg" aria-label="FACT: robot hand playing the harp"><source src="images/fact_harp.mp4" type="video/mp4"></video></td>
+            <td class="paper-media">
+              <div class="fact-wetlab" role="group" aria-label="FACT wet lab demonstrations">
+                <video muted playsinline preload="metadata" poster="https://fact-1-0.github.io/assets/tasks/02_wetlab_open_tube_cap.jpg?v=4" aria-label="FACT: Open Test-Tube Cap" src="https://fact-1-0.github.io/videos/tasks/02_wetlab_open_tube_cap.mp4?v=4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="FACT: Open microcentrifuge tube" src="https://fact-1-0.github.io/videos/tasks/03_cap_the_tube_fingertip_force.mp4?v=4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="FACT: Adjust pipette volume" src="https://fact-1-0.github.io/videos/tasks/05_adjust_pipette_volume.mp4?v=4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="FACT: Long-horizon liquid transfer" src="https://fact-1-0.github.io/videos/tasks/04_long_horizon_liquid_transfer.mp4?v=4"></video>
+              </div>
+            </td>
             <td class="paper-details">
               <papertitle>FACT: A Multimodal Force-Action-Track Foundation Model for Human-to-Robot Dexterity</papertitle><br>
               <b>Zhi Cao</b>*, Yining Hong*, Jiaolong Yang, Yejin Choi, Li Fei-Fei, Jiajun Wu<sup>†</sup>, Huang Huang<sup>†</sup><br>
@@ -268,6 +278,61 @@
       </td>
     </tr>
   </tbody></table>
+  <script>
+    // Show the next rollout only when its first frame is ready.
+    (() => {
+      const reel = document.querySelector('.fact-wetlab');
+      const clips = Array.from(reel.querySelectorAll('video'));
+      let current = clips[0];
+      let visible = false;
+
+      function show(clip) {
+        clips.forEach(v => v.setAttribute('aria-hidden', String(v !== clip)));
+      }
+
+      function play() {
+        if (!visible) return;
+        const clip = current;
+        clip.muted = true;
+        const next = clips[(clips.indexOf(clip) + 1) % clips.length];
+        next.preload = 'auto';
+        clip.play().catch(error => {
+          if (clip !== current || !visible || error.name === 'AbortError') return;
+          if (clip.error) advance(clip);
+          else { show(clip); clip.controls = true; }
+        });
+      }
+
+      function advance(clip) {
+        if (clip !== current) return;
+        const start = clips.indexOf(clip);
+        for (let i = 1; i <= clips.length; i++) {
+          const next = clips[(start + i) % clips.length];
+          if (next.error) continue;
+          current = next;
+          if (current.ended) current.currentTime = 0;
+          play();
+          return;
+        }
+      }
+
+      clips.forEach(clip => {
+        clip.addEventListener('playing', () => { if (clip === current) show(clip); });
+        clip.addEventListener('ended', () => advance(clip));
+        clip.addEventListener('error', () => advance(clip));
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          if (visible) play();
+          else current.pause();
+        }).observe(reel);
+      } else {
+        visible = true;
+        play();
+      }
+    })();
+  </script>
 </body>
 
 </html>
