@@ -81,6 +81,32 @@
       .publications img, .publications video { max-width: 420px; margin-inline: auto; }
     }
     .publications video { aspect-ratio: 16 / 10; object-fit: cover !important; background: #f3f3f3; }
+    .string-world { max-width: 420px; margin: auto; }
+    .string-preview { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .publications .string-preview video {
+      grid-area: 1 / 1; min-width: 0; aspect-ratio: 16 / 9; object-fit: contain !important;
+    }
+    .string-preview video[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+    .string-controls:not([hidden]) { display: flex; align-items: center; margin: 2px -2px 0; }
+    .string-controls button {
+      padding: 0 2px; min-width: 0; height: 28px; border: 0; background: none;
+      cursor: pointer; color: #576575; display: grid; align-items: center;
+    }
+    .string-controls button:not(.toggle) { flex: 1; }
+    .string-controls button:not(.toggle)::before {
+      content: ""; height: 4px; border-radius: 3px; background: #d7dee7;
+    }
+    .string-controls button[aria-current="true"]::before { background: #1772d0; }
+    .string-controls button:not(.toggle):is(:hover,:focus-visible)::before { background: #f09228; }
+    .string-controls .toggle { width: 28px; justify-items: center; }
+    .string-controls .toggle::before {
+      content: ""; width: 3px; height: 10px; border-inline: 3px solid currentColor;
+    }
+    .string-controls .toggle.paused::before {
+      width: 0; height: 0; border: 6px solid transparent; border-right: 0; border-left: 9px solid currentColor;
+    }
+    .string-controls .toggle:is(:hover,:focus-visible) { color: #1772d0; }
+    .publications tr[id] { scroll-margin-top: 20px; }
     .fact-wetlab { display: grid; grid-template-columns: minmax(0, 1fr); }
     .publications .fact-wetlab video { grid-area: 1 / 1; aspect-ratio: 30 / 17; min-width: 0; }
     .fact-wetlab video[aria-hidden="true"] { opacity: 0; pointer-events: none; }
@@ -161,12 +187,26 @@
         </tbody></table>
         <table class="publications" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
 
-          <tr>
-            <td class="paper-media"><video autoplay muted loop playsinline preload="metadata" poster="images/string_liquid_eq.jpg" aria-label="STRING World: a robot hand pours liquid from a tube into a beaker, then a robot throws a paper plane into an air stream, each beside its governing equations"><source src="images/string_liquid_gas_eq.mp4" type="video/mp4"></video></td>
+          <tr id="string">
+            <td class="paper-media">
+              <div class="string-world" role="group" aria-label="STRING World simulations">
+                <a class="string-preview" href="https://excitedbutter.github.io/STRING_web/#simulations" aria-label="Explore STRING World simulations">
+                  <video muted playsinline preload="none" aria-hidden="false" aria-label="Air and a paper plane" poster="https://excitedbutter.github.io/STRING_web/media/w2/air.jpg" data-src="https://excitedbutter.github.io/STRING_web/media/w2/air.mp4?v=e315a033267f"></video>
+                  <video muted playsinline preload="none" aria-hidden="true" aria-label="Pouring liquid" data-src="https://excitedbutter.github.io/STRING_web/media/w2/liquid.mp4?v=0534b4a09c19"></video>
+                  <video muted playsinline preload="none" aria-hidden="true" aria-label="Shuffling cards" data-src="https://excitedbutter.github.io/STRING_web/media/w2/cards.mp4?v=a6a37efa2563"></video>
+                  <video muted playsinline preload="none" aria-hidden="true" aria-label="Cutting bread" data-src="https://excitedbutter.github.io/STRING_web/media/w2/bread.mp4?v=61df0d4a40c0"></video>
+                  <video muted playsinline preload="none" aria-hidden="true" aria-label="Making a snowball" data-src="https://excitedbutter.github.io/STRING_web/media/w2/snow.mp4?v=d46a0fbfd854"></video>
+                  <video muted playsinline preload="none" aria-hidden="true" aria-label="Playing the harp" data-src="https://excitedbutter.github.io/STRING_web/media/w2/harp.mp4?v=1690bae11542"></video>
+                </a>
+                <div class="string-controls" hidden>
+                  <button type="button" class="toggle" aria-label="Pause STRING videos"></button>
+                </div>
+              </div>
+            </td>
             <td class="paper-details">
               <papertitle>STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World</papertitle><br>
               <b>Zhi Cao</b>*, Zesen Zhao*, Zixuan Lu*, Yining Hong*, Peihao Li, Yin Yang, Zhuoqing Mao, Chenfanfu Jiang, Li Fei-Fei, Jiajun Wu<sup>†</sup>, Huang Huang<sup>†</sup><br>
-              <em>Under review</em> &middot; <a href="https://excitedbutter.github.io/STRING_web/">Website</a> &middot; <a href="https://arxiv.org/abs/2611.39251">Paper</a>
+              <em>Under review</em> &middot; <a href="https://excitedbutter.github.io/STRING_web/">Website</a> &middot; <a href="https://arxiv.org/abs/2611.39251">Paper</a> &middot; <a href="https://github.com/ExcitedButter/STRING">Code</a>
               <p>After one human demonstration, STRING Agent rehearses a task in STRING World and transfers reusable physical schemas to a real bimanual robot without teleoperation data or a learned policy. We designed STRING World as a step toward a <strong>self-evolving simulator</strong>. As the agent learns to interpret video, tactile signals, and sound, it could use discrepancies with real trials to revise the solver&rsquo;s physical constraints and retain only changes that improve predictions on new trials.</p>
             </td>
           </tr>
@@ -181,13 +221,13 @@
             </td>
           </tr>
 
-          <tr>
-            <td class="paper-media"><img src="images/roboverify_fig1.png" alt="RoboVerify: an agent takes over after a VLA failure, samples candidate actions and self-verifies"></td>
+          <tr id="roboverify">
+            <td class="paper-media"><a href="https://roboverify.github.io/"><img src="images/roboverify_fig1.png" alt="RoboVerify project page. An agent takes over after a VLA failure and checks candidate actions."></a></td>
             <td class="paper-details">
-              <papertitle>RoboVerify: A Self-Verification Framework for Agentic Robotics</papertitle><br>
-              Yize Liu, Jacky Kwok, Yining Hong, Luis Pabon, Jadelynn Dao, <b>Zhi Cao</b>, Chongkai Gao, Yejin Choi, Azalia Mirhoseini, Leonidas Guibas, Marco Pavone<br>
-              <em>Under review</em>
-              <p>RoboVerify is a training-free self-verification framework for agents that take over when a VLA policy fails: a cheaper model samples several candidate actions and verifies them against code-computed geometric evidence, approaching a frontier agent&rsquo;s recovery rate at much lower cost.</p>
+              <papertitle>RoboVerify: A Self-Verification Harness for Agentic Robotics</papertitle><br>
+              Yize Liu*, Jacky Kwok*, Yining Hong, Luis Pabon, Jadelynn Dao, <b>Zhi Cao</b>, Chongkai Gao, Yejin Choi, Azalia Mirhoseini, Leonidas Guibas, Marco Pavone<br>
+              <em>Under review</em> &middot; <a href="https://roboverify.github.io/">Website</a> &middot; <a href="https://arxiv.org/abs/2611.40769">Paper</a> &middot; <a href="https://github.com/roboverify/roboverify">Code</a>
+              <p>When a vision-language-action policy fails, RoboVerify lets a smaller model propose recovery actions and check them against geometric evidence computed by code. The model approaches a frontier agent&rsquo;s recovery rate at much lower cost, without additional training.</p>
             </td>
           </tr>
 
@@ -279,6 +319,92 @@
     </tr>
   </tbody></table>
   <script>
+    // Play full STRING World clips in project-page order. Keep the previous
+    // frame visible until the next clip is playing, even on a slow connection.
+    (() => {
+      const reel = document.querySelector('.string-world');
+      const clips = Array.from(reel.querySelectorAll('video'));
+      const controls = reel.querySelector('.string-controls');
+      const toggle = controls.querySelector('.toggle');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let current = clips[0], visible = false, paused = reduced.matches;
+      const buttons = clips.map((clip, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.title = clip.getAttribute('aria-label');
+        button.setAttribute('aria-label', 'Play ' + (i + 1) + ' of ' + clips.length + ' · ' + button.title);
+        button.onclick = () => select(clip);
+        controls.insertBefore(button, toggle);
+        clip.onplaying = () => {
+          if (current !== clip || paused || !visible || document.hidden) return clip.pause();
+          show(clip);
+          if (!navigator.connection?.saveData) prepare(next(clip));
+        };
+        clip.onended = clip.onerror = () => {
+          if (clip !== current) return;
+          const following = next(clip);
+          if (following) {
+            current = following;
+            sync();
+          } else {
+            show(clips[0]);
+            controls.hidden = true;
+          }
+        };
+        return button;
+      });
+      function next(clip) {
+        for (let step = 1; step <= clips.length; step++) {
+          const candidate = clips[(clips.indexOf(clip) + step) % clips.length];
+          if (!candidate.error) return candidate;
+        }
+      }
+      function prepare(clip) {
+        if (!clip || clip.hasAttribute('src')) return;
+        clip.muted = true;
+        clip.preload = 'auto';
+        clip.src = clip.dataset.src;
+      }
+      function show(clip) {
+        clips.forEach((item, i) => {
+          item.setAttribute('aria-hidden', String(item !== clip));
+          buttons[i].setAttribute('aria-current', String(item === clip));
+        });
+      }
+      function select(clip) {
+        current.pause();
+        current = clip;
+        if (clip.error) clip.load();
+        clip.currentTime = 0;
+        paused = false;
+        sync();
+      }
+      function sync() {
+        toggle.classList.toggle('paused', paused);
+        toggle.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' STRING videos');
+        if (!visible || document.hidden || paused) return current.pause();
+        const clip = current;
+        prepare(clip);
+        if (clip.ended) clip.currentTime = 0;
+        clip.play().catch(error => {
+          if (clip !== current || error.name === 'AbortError' || clip.error) return;
+          paused = true; // Browsers may require a tap before playing.
+          sync();
+        });
+      }
+      toggle.onclick = () => { paused = !paused; sync(); };
+      document.addEventListener('visibilitychange', sync);
+      reduced.addEventListener?.('change', e => { if (e.matches) { paused = true; sync(); } });
+      show(current);
+      controls.hidden = false;
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(reel);
+      } else {
+        visible = true;
+        sync();
+      }
+    })();
+
     // Show the next rollout only when its first frame is ready.
     (() => {
       const reel = document.querySelector('.fact-wetlab');
