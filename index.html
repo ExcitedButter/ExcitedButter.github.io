@@ -80,36 +80,14 @@
       .publications td:last-child { padding: 0 20px 24px !important; }
       .publications img, .publications video { max-width: 420px; margin-inline: auto; }
     }
-    .publications video { aspect-ratio: 16 / 10; object-fit: cover !important; background: #f3f3f3; }
-    .string-world { max-width: 420px; margin: auto; }
-    .string-preview { display: grid; grid-template-columns: minmax(0, 1fr); }
-    .publications .string-preview video {
-      grid-area: 1 / 1; min-width: 0; aspect-ratio: 16 / 9; object-fit: contain !important;
-    }
-    .string-preview video[aria-hidden="true"] { opacity: 0; pointer-events: none; }
-    .string-controls:not([hidden]) { display: flex; align-items: center; margin: 2px -2px 0; }
-    .string-controls button {
-      padding: 0 2px; min-width: 0; height: 28px; border: 0; background: none;
-      cursor: pointer; color: #576575; display: grid; align-items: center;
-    }
-    .string-controls button:not(.toggle) { flex: 1; }
-    .string-controls button:not(.toggle)::before {
-      content: ""; height: 4px; border-radius: 3px; background: #d7dee7;
-    }
-    .string-controls button[aria-current="true"]::before { background: #1772d0; }
-    .string-controls button:not(.toggle):is(:hover,:focus-visible)::before { background: #f09228; }
-    .string-controls .toggle { width: 28px; justify-items: center; }
-    .string-controls .toggle::before {
-      content: ""; width: 3px; height: 10px; border-inline: 3px solid currentColor;
-    }
-    .string-controls .toggle.paused::before {
-      width: 0; height: 0; border: 6px solid transparent; border-right: 0; border-left: 9px solid currentColor;
-    }
-    .string-controls .toggle:is(:hover,:focus-visible) { color: #1772d0; }
+    /* Every entry's media sits in the same 16:9 box; nothing is cropped. */
+    .publications video { aspect-ratio: 16 / 9; object-fit: contain !important; background: #f3f3f3; }
+    .publications img { aspect-ratio: 16 / 9; object-fit: contain; background: #f3f3f3; }
     .publications tr[id] { scroll-margin-top: 20px; }
-    .fact-wetlab { display: grid; grid-template-columns: minmax(0, 1fr); }
-    .publications .fact-wetlab video { grid-area: 1 / 1; aspect-ratio: 30 / 17; min-width: 0; }
-    .fact-wetlab video[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+    /* A reel stacks its clips and plays them one after another, in place. */
+    .reel { display: grid; grid-template-columns: minmax(0, 1fr); }
+    .publications .reel video { grid-area: 1 / 1; min-width: 0; }
+    .reel video[aria-hidden="true"] { opacity: 0; pointer-events: none; }
   </style>
 </head>
 
@@ -189,19 +167,14 @@
 
           <tr id="string">
             <td class="paper-media">
-              <div class="string-world" role="group" aria-label="STRING World simulations">
-                <a class="string-preview" href="https://excitedbutter.github.io/STRING_web/#simulations" aria-label="Explore STRING World simulations">
-                  <video muted playsinline preload="none" aria-hidden="false" aria-label="Air and a paper plane" poster="https://excitedbutter.github.io/STRING_web/media/w2/air.jpg" data-src="https://excitedbutter.github.io/STRING_web/media/w2/air.mp4?v=e315a033267f"></video>
-                  <video muted playsinline preload="none" aria-hidden="true" aria-label="Pouring liquid" data-src="https://excitedbutter.github.io/STRING_web/media/w2/liquid.mp4?v=0534b4a09c19"></video>
-                  <video muted playsinline preload="none" aria-hidden="true" aria-label="Shuffling cards" data-src="https://excitedbutter.github.io/STRING_web/media/w2/cards.mp4?v=a6a37efa2563"></video>
-                  <video muted playsinline preload="none" aria-hidden="true" aria-label="Cutting bread" data-src="https://excitedbutter.github.io/STRING_web/media/w2/bread.mp4?v=61df0d4a40c0"></video>
-                  <video muted playsinline preload="none" aria-hidden="true" aria-label="Making a snowball" data-src="https://excitedbutter.github.io/STRING_web/media/w2/snow.mp4?v=d46a0fbfd854"></video>
-                  <video muted playsinline preload="none" aria-hidden="true" aria-label="Playing the harp" data-src="https://excitedbutter.github.io/STRING_web/media/w2/harp.mp4?v=1690bae11542"></video>
-                </a>
-                <div class="string-controls" hidden>
-                  <button type="button" class="toggle" aria-label="Pause STRING videos"></button>
-                </div>
-              </div>
+              <a class="reel" href="https://excitedbutter.github.io/STRING_web/#simulations" aria-label="Explore STRING World simulations">
+                <video muted playsinline preload="metadata" aria-hidden="false" aria-label="Pouring liquid" poster="https://excitedbutter.github.io/STRING_web/media/w2/liquid.jpg" data-src="https://excitedbutter.github.io/STRING_web/media/w2/liquid.mp4?v=0534b4a09c19"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="Air and a paper plane" poster="https://excitedbutter.github.io/STRING_web/media/w2/air.jpg" data-src="https://excitedbutter.github.io/STRING_web/media/w2/air.mp4?v=e315a033267f"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="Shuffling cards" poster="https://excitedbutter.github.io/STRING_web/media/w2/cards.jpg" data-src="https://excitedbutter.github.io/STRING_web/media/w2/cards.mp4?v=a6a37efa2563"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="Cutting bread" poster="https://excitedbutter.github.io/STRING_web/media/w2/bread.jpg" data-src="https://excitedbutter.github.io/STRING_web/media/w2/bread.mp4?v=61df0d4a40c0"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="Making a snowball" poster="https://excitedbutter.github.io/STRING_web/media/w2/snow.jpg" data-src="https://excitedbutter.github.io/STRING_web/media/w2/snow.mp4?v=d46a0fbfd854"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="Playing the harp" poster="https://excitedbutter.github.io/STRING_web/media/w2/harp.jpg" data-src="https://excitedbutter.github.io/STRING_web/media/w2/harp.mp4?v=1690bae11542"></video>
+              </a>
             </td>
             <td class="paper-details">
               <papertitle>STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World</papertitle><br>
@@ -212,7 +185,13 @@
           </tr>
 
           <tr>
-            <td class="paper-media"><img src="images/tts_fig1.jpg" alt="4D novel view synthesis with a test-time solver: sharper renderings and an uncertainty map"></td>
+            <td class="paper-media">
+              <a class="reel" href="https://wangmiaowei.github.io/TTS4D/" aria-label="Open the Test-Time Solver project page">
+                <video muted playsinline preload="metadata" aria-hidden="false" aria-label="A jumping person rendered from a new view" data-src="https://huggingface.co/datasets/miaoweiwang/TTS4D-media/resolve/main/cmp/nvidia__Jumping_fv4-dn/Ours.mp4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="A toy penguin rendered from a new view" data-src="https://huggingface.co/datasets/miaoweiwang/TTS4D-media/resolve/main/cmp/diva360__penguin_fv4-cone-a35/Ours.mp4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="A moving person rendered from a new view" data-src="https://huggingface.co/datasets/miaoweiwang/TTS4D-media/resolve/main/cmp/cmu_panoptic__171204_pose6_fv4-st/Ours.mp4"></video>
+              </a>
+            </td>
             <td class="paper-details">
               <papertitle>A Test-Time Solver for Uncertainty-Aware 4D Novel View Synthesis</papertitle><br>
               Miaowei Wang, <b>Zhi Cao</b>, Jingwei Xu, Oisin Mac Aodha, Amir Vaxman<br>
@@ -222,7 +201,13 @@
           </tr>
 
           <tr id="roboverify">
-            <td class="paper-media"><a href="https://roboverify.github.io/"><img src="images/roboverify_fig1.png" alt="RoboVerify project page. An agent takes over after a VLA failure and checks candidate actions."></a></td>
+            <td class="paper-media">
+              <a class="reel" href="https://roboverify.github.io/" aria-label="Open the RoboVerify project page">
+                <video muted playsinline preload="metadata" aria-hidden="false" aria-label="RoboVerify recovering a cloth-folding failure" data-src="https://roboverify.github.io/static/video/real_cloth_ours.mp4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="RoboVerify recovering a block-assembly failure" data-src="https://roboverify.github.io/static/video/real_roof_ours.mp4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="RoboVerify recovering a scissors hand-over failure" data-src="https://roboverify.github.io/static/video/real_scissors_ours.mp4"></video>
+              </a>
+            </td>
             <td class="paper-details">
               <papertitle>RoboVerify: A Self-Verification Harness for Agentic Robotics</papertitle><br>
               Yize Liu*, Jacky Kwok*, Yining Hong, Luis Pabon, Jadelynn Dao, <b>Zhi Cao</b>, Chongkai Gao, Yejin Choi, Azalia Mirhoseini, Leonidas Guibas, Marco Pavone<br>
@@ -233,11 +218,11 @@
 
           <tr>
             <td class="paper-media">
-              <div class="fact-wetlab" role="group" aria-label="FACT wet lab demonstrations">
-                <video muted playsinline preload="metadata" poster="https://fact-1-0.github.io/assets/tasks/02_wetlab_open_tube_cap.jpg?v=4" aria-label="FACT: Open Test-Tube Cap" src="https://fact-1-0.github.io/videos/tasks/02_wetlab_open_tube_cap.mp4?v=4"></video>
-                <video muted playsinline preload="none" aria-hidden="true" aria-label="FACT: Open microcentrifuge tube" src="https://fact-1-0.github.io/videos/tasks/03_cap_the_tube_fingertip_force.mp4?v=4"></video>
-                <video muted playsinline preload="none" aria-hidden="true" aria-label="FACT: Adjust pipette volume" src="https://fact-1-0.github.io/videos/tasks/05_adjust_pipette_volume.mp4?v=4"></video>
-                <video muted playsinline preload="none" aria-hidden="true" aria-label="FACT: Long-horizon liquid transfer" src="https://fact-1-0.github.io/videos/tasks/04_long_horizon_liquid_transfer.mp4?v=4"></video>
+              <div class="reel" role="group" aria-label="FACT wet lab demonstrations">
+                <video muted playsinline preload="metadata" aria-hidden="false" poster="https://fact-1-0.github.io/assets/tasks/02_wetlab_open_tube_cap.jpg?v=4" aria-label="FACT: Open Test-Tube Cap" data-src="https://fact-1-0.github.io/videos/tasks/02_wetlab_open_tube_cap.mp4?v=4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="FACT: Open microcentrifuge tube" data-src="https://fact-1-0.github.io/videos/tasks/03_cap_the_tube_fingertip_force.mp4?v=4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="FACT: Adjust pipette volume" data-src="https://fact-1-0.github.io/videos/tasks/05_adjust_pipette_volume.mp4?v=4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="FACT: Long-horizon liquid transfer" data-src="https://fact-1-0.github.io/videos/tasks/04_long_horizon_liquid_transfer.mp4?v=4"></video>
               </div>
             </td>
             <td class="paper-details">
@@ -319,145 +304,68 @@
     </tr>
   </tbody></table>
   <script>
-    // Play full STRING World clips in project-page order. Keep the previous
-    // frame visible until the next clip is playing, even on a slow connection.
-    (() => {
-      const reel = document.querySelector('.string-world');
+    // Each reel plays its clips one after another, in place: no controls,
+    // and the frame on screen stays until the next clip is actually running.
+    const playReel = reel => {
       const clips = Array.from(reel.querySelectorAll('video'));
-      const controls = reel.querySelector('.string-controls');
-      const toggle = controls.querySelector('.toggle');
+      if (!clips.length) return;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      let current = clips[0], visible = false, paused = reduced.matches;
-      const buttons = clips.map((clip, i) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.title = clip.getAttribute('aria-label');
-        button.setAttribute('aria-label', 'Play ' + (i + 1) + ' of ' + clips.length + ' · ' + button.title);
-        button.onclick = () => select(clip);
-        controls.insertBefore(button, toggle);
-        clip.onplaying = () => {
-          if (current !== clip || paused || !visible || document.hidden) return clip.pause();
-          show(clip);
-          if (!navigator.connection?.saveData) prepare(next(clip));
-        };
-        clip.onended = clip.onerror = () => {
-          if (clip !== current) return;
-          const following = next(clip);
-          if (following) {
-            current = following;
-            sync();
-          } else {
-            show(clips[0]);
-            controls.hidden = true;
-          }
-        };
-        return button;
-      });
-      function next(clip) {
-        for (let step = 1; step <= clips.length; step++) {
-          const candidate = clips[(clips.indexOf(clip) + step) % clips.length];
-          if (!candidate.error) return candidate;
-        }
-      }
-      function prepare(clip) {
+      let current = clips[0], visible = false;
+
+      const show = clip => clips.forEach(v => v.setAttribute('aria-hidden', String(v !== clip)));
+      const prepare = clip => {
         if (!clip || clip.hasAttribute('src')) return;
         clip.muted = true;
         clip.preload = 'auto';
         clip.src = clip.dataset.src;
-      }
-      function show(clip) {
-        clips.forEach((item, i) => {
-          item.setAttribute('aria-hidden', String(item !== clip));
-          buttons[i].setAttribute('aria-current', String(item === clip));
-        });
-      }
-      function select(clip) {
-        current.pause();
-        current = clip;
-        if (clip.error) clip.load();
-        clip.currentTime = 0;
-        paused = false;
-        sync();
-      }
-      function sync() {
-        toggle.classList.toggle('paused', paused);
-        toggle.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' STRING videos');
-        if (!visible || document.hidden || paused) return current.pause();
+      };
+      const next = clip => {
+        for (let step = 1; step <= clips.length; step++) {
+          const candidate = clips[(clips.indexOf(clip) + step) % clips.length];
+          if (!candidate.error) return candidate;
+        }
+      };
+      const play = () => {
+        if (!visible || document.hidden || reduced.matches) return current.pause();
         const clip = current;
         prepare(clip);
         if (clip.ended) clip.currentTime = 0;
         clip.play().catch(error => {
-          if (clip !== current || error.name === 'AbortError' || clip.error) return;
-          paused = true; // Browsers may require a tap before playing.
-          sync();
+          // A browser that wants a tap first still shows this clip's frame.
+          if (clip === current && error.name !== 'AbortError' && !clip.error) show(clip);
         });
-      }
-      toggle.onclick = () => { paused = !paused; sync(); };
-      document.addEventListener('visibilitychange', sync);
-      reduced.addEventListener?.('change', e => { if (e.matches) { paused = true; sync(); } });
-      show(current);
-      controls.hidden = false;
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(reel);
-      } else {
-        visible = true;
-        sync();
-      }
-    })();
-
-    // Show the next rollout only when its first frame is ready.
-    (() => {
-      const reel = document.querySelector('.fact-wetlab');
-      const clips = Array.from(reel.querySelectorAll('video'));
-      let current = clips[0];
-      let visible = false;
-
-      function show(clip) {
-        clips.forEach(v => v.setAttribute('aria-hidden', String(v !== clip)));
-      }
-
-      function play() {
-        if (!visible) return;
-        const clip = current;
-        clip.muted = true;
-        const next = clips[(clips.indexOf(clip) + 1) % clips.length];
-        next.preload = 'auto';
-        clip.play().catch(error => {
-          if (clip !== current || !visible || error.name === 'AbortError') return;
-          if (clip.error) advance(clip);
-          else { show(clip); clip.controls = true; }
-        });
-      }
-
-      function advance(clip) {
-        if (clip !== current) return;
-        const start = clips.indexOf(clip);
-        for (let i = 1; i <= clips.length; i++) {
-          const next = clips[(start + i) % clips.length];
-          if (next.error) continue;
-          current = next;
-          if (current.ended) current.currentTime = 0;
-          play();
-          return;
-        }
-      }
+      };
+      const advance = clip => {
+        const following = clip === current && next(clip);
+        if (!following || following === clip) return;
+        current = following;
+        play();
+      };
 
       clips.forEach(clip => {
-        clip.addEventListener('playing', () => { if (clip === current) show(clip); });
+        clip.addEventListener('playing', () => {
+          if (clip !== current) return clip.pause();
+          show(clip);
+          if (!navigator.connection?.saveData) prepare(next(clip));
+        });
         clip.addEventListener('ended', () => advance(clip));
         clip.addEventListener('error', () => advance(clip));
       });
+
+      show(current);
+      document.addEventListener('visibilitychange', play);
+      reduced.addEventListener?.('change', play);
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(([entry]) => {
           visible = entry.isIntersecting;
-          if (visible) play();
-          else current.pause();
+          visible ? play() : current.pause();
         }).observe(reel);
       } else {
         visible = true;
         play();
       }
-    })();
+    };
+    document.querySelectorAll('.reel').forEach(playReel);
   </script>
 </body>
 
