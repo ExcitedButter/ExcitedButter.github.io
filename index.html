@@ -88,6 +88,8 @@
     .reel { display: grid; grid-template-columns: minmax(0, 1fr); }
     .publications .reel video { grid-area: 1 / 1; min-width: 0; }
     .reel video[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+    /* Clips that are not 16:9 fill the box instead of leaving bars at the sides. */
+    .publications .reel.fill video { object-fit: cover !important; background: #ffffff; }
   </style>
 </head>
 
@@ -128,15 +130,16 @@
               <ul class="interests">
                 <li><b>Agentic robotics</b> &mdash; robot agents that watch a human once, rehearse in simulation, and
                   perform on a real robot, reasoning with transferable physical schemas.</li>
-                <li><b>Dexterous manipulation</b> &mdash; beyond vision and proprioception, dexterous hands must anticipate and
-                  regulate interaction forces. I learn force-aware dexterity from large-scale human tactile data, for tool
-                  use, musical instruments, and precise lab procedures.</li>
-                <li><b>Human-to-robot transfer</b> &mdash; transferring not just how humans move, but also how they perceive
-                  and think. From human consciousness to robot cognition, robots learn what people attend to, intend, and
-                  reason about while acting.</li>
-                <li class="science-interest"><b>Robotics for Science</b> &mdash; I want to build intelligent labs driven by <strong>recursive self-improvement (RSI)</strong>.
-                  Agents and robots would test and refine their own planning and control to help cancer researchers
-                  generate data and verify findings faster.</li>
+                <li><b>Human-to-robot dexterous manipulation</b> &mdash; dexterity needs a <strong>tactile-in-the-loop System 0</strong>: a
+                  high-frequency reactive model that anticipates and regulates contact forces beneath slower visual reasoning.
+                  I learn it from large-scale human tactile data, transferring not just how people move but also how they
+                  perceive and think.</li>
+                <li><b>Physical simulation</b> &mdash; a <strong>self-evolving simulator</strong> across all modalities: vision, touch, and
+                  sound. The agent compares simulated and real trials, revises the solver&rsquo;s physical constraints, and keeps
+                  only the changes that improve predictions on new trials.</li>
+                <li class="science-interest"><b>Robotics for Science</b> &mdash; I want to build intelligent labs driven by <strong>recursive self-improvement (RSI)</strong>:
+                  a software loop where agents refine their own planning, a physical loop where robots refine their control,
+                  and the two coupled, to help cancer researchers verify findings faster.</li>
               </ul>
               <p>I am always happy to chat about research and potential collaborations &mdash; feel free to reach out!</p>
             </td>
@@ -202,7 +205,7 @@
 
           <tr id="roboverify">
             <td class="paper-media">
-              <a class="reel" href="https://roboverify.github.io/" aria-label="Open the RoboVerify project page">
+              <a class="reel fill" href="https://roboverify.github.io/" aria-label="Open the RoboVerify project page">
                 <video muted playsinline preload="metadata" aria-hidden="false" aria-label="RoboVerify recovering a cloth-folding failure" data-src="https://roboverify.github.io/static/video/real_cloth_ours.mp4"></video>
                 <video muted playsinline preload="none" aria-hidden="true" aria-label="RoboVerify recovering a block-assembly failure" data-src="https://roboverify.github.io/static/video/real_roof_ours.mp4"></video>
                 <video muted playsinline preload="none" aria-hidden="true" aria-label="RoboVerify recovering a scissors hand-over failure" data-src="https://roboverify.github.io/static/video/real_scissors_ours.mp4"></video>
@@ -245,7 +248,12 @@
           </tr>
 
           <tr>
-            <td class="paper-media"><video autoplay muted loop playsinline preload="metadata" poster="images/t2mem_grasp.jpg" aria-label="T2Mem memory-dependent grasping"><source src="images/t2mem_grasp.mp4" type="video/mp4"></video></td>
+            <td class="paper-media">
+              <div class="reel fill" role="group" aria-label="T²Mem memory-dependent grasping">
+                <video muted playsinline preload="metadata" aria-hidden="false" poster="images/t2mem_a.jpg" aria-label="T²Mem grasping after the first history" data-src="images/t2mem_a.mp4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="T²Mem grasping after the second history" data-src="images/t2mem_b.mp4"></video>
+              </div>
+            </td>
             <td class="paper-details">
               <papertitle>T²Mem: Learning Test-Time Memory for Robotics</papertitle><br>
               Yize Liu, Huang Huang, Yining Hong, Zijian Du, <b>Zhi Cao</b>, Li Fei-Fei, Jiajun Wu<br>
@@ -255,7 +263,14 @@
           </tr>
 
           <tr>
-            <td class="paper-media"><video autoplay muted loop playsinline preload="metadata" poster="images/bimotion_grid.jpg" aria-label="BiMotion generated character animations"><source src="images/bimotion_grid.mp4" type="video/mp4"></video></td>
+            <td class="paper-media">
+              <div class="reel fill" role="group" aria-label="BiMotion generated character animations">
+                <video muted playsinline preload="metadata" aria-hidden="false" poster="images/bimotion_man.jpg" aria-label="A walking man generated by BiMotion" data-src="images/bimotion_man.mp4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="A walking robot generated by BiMotion" data-src="images/bimotion_robot.mp4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="A knight generated by BiMotion" data-src="images/bimotion_soldier.mp4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="A flying dragon generated by BiMotion" data-src="images/bimotion_dragon.mp4"></video>
+              </div>
+            </td>
             <td class="paper-details">
               <papertitle>BiMotion: B-spline Motion for Text-guided Dynamic 3D Character Generation</papertitle><br>
               Miaowei Wang, Qingxuan Yan, <b>Zhi Cao</b>, Yayuan Li, Oisin Mac Aodha, Jason J. Corso, Amir Vaxman<br>
@@ -265,7 +280,14 @@
           </tr>
 
           <tr>
-            <td class="paper-media"><video autoplay muted loop playsinline preload="metadata" poster="images/handi_grid.jpg" aria-label="HANDI generated hand-object videos"><source src="images/handi_grid.mp4" type="video/mp4"></video></td>
+            <td class="paper-media">
+              <div class="reel fill" role="group" aria-label="HANDI generated hand-object videos">
+                <video muted playsinline preload="metadata" aria-hidden="false" poster="images/handi_knit.jpg" aria-label="HANDI: knit the fabric" data-src="images/handi_knit.mp4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="HANDI: roll dough" data-src="images/handi_dough.mp4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="HANDI: pour vinegar into a bowl" data-src="images/handi_vinegar.mp4"></video>
+                <video muted playsinline preload="none" aria-hidden="true" aria-label="HANDI: pick up and crack an egg" data-src="images/handi_egg.mp4"></video>
+              </div>
+            </td>
             <td class="paper-details">
               <papertitle>HANDI: Hand-Centric Text-and-Image Conditioned Video Generation</papertitle><br>
               Yayuan Li*, <b>Zhi Cao</b>*, Jason J. Corso<br>
